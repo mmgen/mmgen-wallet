@@ -157,9 +157,8 @@ class New(Base):
 			desc = 'User-selected'
 
 	def check_fee(self):
-		if not self.disable_fee_check:
-			from .util import check_fee
-			check_fee(self.proto, self.usr_fee)
+		from .util import check_fee
+		check_fee(self.proto, self.usr_fee)
 
 	# we don't know fee yet, so perform preliminary check with fee == 0
 	async def precheck_sufficient_funds(self, inputs_sum, sel_unspent, outputs_sum):

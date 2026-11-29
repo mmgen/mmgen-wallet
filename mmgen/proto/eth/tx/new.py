@@ -38,7 +38,6 @@ class New(VmNew, Base, TxBase.New):
 			assert len(data) <= self.proto.max_data_len, (
 				f'{len(data)}: data length too large (>{self.proto.max_data_len})')
 			self.usr_contract_data = data
-			self.disable_fee_check = True
 
 	def process_data_output_arg(self, arg):
 		pass
@@ -111,7 +110,7 @@ class New(VmNew, Base, TxBase.New):
 	def convert_and_check_fee(self, fee, desc):
 		if (abs_fee := self.feespec2abs(fee, None)) is False:
 			return False
-		if not self.disable_fee_check and (abs_fee > self.proto.max_tx_fee):
+		if abs_fee > self.proto.max_tx_fee:
 			from ....tx.util import fee_too_high_msg
 			msg(fee_too_high_msg(self.proto, abs_fee, desc=desc))
 			return False

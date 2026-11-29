@@ -85,7 +85,6 @@ class Base(MMGenObject):
 	is_compat    = False
 	compat_data  = None
 	has_comment  = True
-	disable_fee_check = False
 	swap_attrs = {
 		'swap_proto': None,
 		'swap_quote_expiry': None,

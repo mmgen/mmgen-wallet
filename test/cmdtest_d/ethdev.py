@@ -274,6 +274,7 @@ class CmdTestEthdevMethods:
 		args = [
 			'-B',
 			f'--fee={gas_price}',
+			f'--{self.proto.coin.lower()}-max-tx-fee=0.05',
 			f'--gas={gas}',
 			f'--contract-data={fn}',
 			f'--inputs={dfl_devaddr}',

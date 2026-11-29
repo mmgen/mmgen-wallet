@@ -39,7 +39,6 @@ class Signed(Completed, TxBase.Signed):
 		if o['data'] and not o['to']: # token- or contract-creating transaction
 			# NB: could be a non-token contract address:
 			o['token_addr'] = ContractAddr(self.proto, etx.creates.hex())
-			self.disable_fee_check = True
 		txid = CoinTxID(etx.hash.hex())
 		assert txid == self.coin_txid, "txid in tx.serialized doesn't match value in MMGen transaction file"
 		self.txobj = o
