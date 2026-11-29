@@ -12,5 +12,5 @@ All users are urgently advised to upgrade.
 
 #### Important security fixes:
 
- - ffffffff `tx.file`: require `have_wif` field to be absent
- - ffffffff `check_swap_memo()`: require `is_swap` to be set if memo present in transaction
+ - fa0d2a63 `tx.file`: require `have_wif` field to be absent for transaction outputs
+ - 1d96c17b `check_swap_memo()`: require `is_swap` to be set if memo present in transaction

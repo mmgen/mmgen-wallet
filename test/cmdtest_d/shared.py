@@ -232,6 +232,7 @@ class CmdTestShared:
 			expect_str = None,
 			env        = {},
 			view       = 'n',
+			exit_val   = None,
 			dfl_wallet = False):
 		opts = extra_opts + ['-d', self.tmpdir, txfile] + ([wf] if wf else [])
 		wcls = get_wallet_cls(ext = 'mmdat' if dfl_wallet else get_extension(wf))
@@ -241,13 +242,15 @@ class CmdTestShared:
 			extra_desc,
 			no_passthru_opts = ['coin'],
 			env = env,
-			exit_val = None if save or (wcls.enc and wcls.type != 'brain') else 1)
+			exit_val = exit_val or (None if save or (wcls.enc and wcls.type != 'brain') else 1))
 		t.license()
 		if expect_str:
 			t.expect(expect_str)
 		t.view_tx(view)
 		if wcls.enc and wcls.type != 'brain':
 			t.passphrase(wcls.desc, self.wpasswd)
+		if exit_val:
+			return t
 		if save:
 			self.txsign_end(t, has_label=has_label)
 		else:

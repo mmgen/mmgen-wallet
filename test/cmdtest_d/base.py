@@ -151,3 +151,10 @@ class CmdTestBase:
 		except ProcessLookupError:
 			imsg(yellow(f'{pid}: no such process'))
 		return 'ok'
+
+	def max_tx_fee_opt(self, n):
+		fee_adj = {
+			'btc': 1,
+			'ltc': 30,
+			'bch': 20}
+		return f'--{self.coin}-max-tx-fee={fee_adj[self.coin] * n}'

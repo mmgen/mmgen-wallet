@@ -415,11 +415,16 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 	def txcreate_dfl_wallet(self, addrfile):
 		return self.txcreate_common(
 			sources = ['15'],
-			add_opts = ['--btc-max-tx-fee=0.005'],
+			add_opts = [self.max_tx_fee_opt(0.005)],
 			add_output_args = ['data:' + 'z' * self.proto.max_op_return_data_len])
 
 	def txsign_dfl_wallet(self, txfile, pf='', save=True, has_label=False):
-		return self.txsign(None, txfile, save=save, has_label=has_label, dfl_wallet=True)
+		return self.txsign(
+			None,
+			txfile,
+			save = save,
+			has_label = has_label,
+			dfl_wallet = True)
 
 	def passchg_dfl_wallet(self, pf):
 		return self.passchg(wf=None, pf=pf, dfl_wallet=True)
@@ -699,6 +704,7 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 			non_mmgen_input_compressed = True,
 			cmdline_inputs             = False,
 			single_output              = False,
+			exit_val                   = None,
 			tweaks                     = []):
 
 		def make_input_opts():
@@ -727,14 +733,15 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 
 		t = self.spawn(
 			('mmgen-txcreate', 'mmgen-txdo')[bool(ss_args)],
-			[f'--outdir={self.tmpdir}', f'--fee={self.tx_fee}', '--no-blank']
-			+ ([] if self.proto.cap('rbf') else ['--no-rbf'])
-			+ add_opts
-			+ (make_input_opts() if cmdline_inputs else [])
-			+ self._make_txcreate_outputs(tx_data, single_output)
-			+ add_output_args
-			+ [tx_data[num]['addrfile'] for num in tx_data]
-			+ ss_args)
+				[f'--outdir={self.tmpdir}', f'--fee={self.tx_fee}', '--no-blank']
+				+ ([] if self.proto.cap('rbf') else ['--no-rbf'])
+				+ add_opts
+				+ (make_input_opts() if cmdline_inputs else [])
+				+ self._make_txcreate_outputs(tx_data, single_output)
+				+ add_output_args
+				+ [tx_data[num]['addrfile'] for num in tx_data]
+				+ ss_args,
+			exit_val = exit_val)
 
 		if t.expect(
 				[('Get', 'Unsigned transac')[cmdline_inputs], r'Unable to connect to \S+'],
@@ -756,6 +763,9 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 		for num in range(1 if single_output else (len(tx_data) + 1)):
 			t.expect('Continue anyway? (y/N): ', 'y')
 
+		if exit_val:
+			return t
+
 		outputs_list = [(addrs_per_wallet+1)*i + 1 for i in range(len(tx_data))]
 		if non_mmgen_input:
 			outputs_list.append(len(tx_data)*(addrs_per_wallet+1) + 1)
@@ -775,7 +785,7 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 	def txcreate1(self, addrfile):
 		return self.txcreate_common(
 			sources = ['1'],
-			add_opts = ['--vsize-adj=1.01', '--btc-max-tx-fee=0.005'],
+			add_opts = ['--vsize-adj=1.01', self.max_tx_fee_opt(0.005)],
 			add_output_args = ['hexdata:' + 'ee' * self.proto.max_op_return_data_len])
 
 	def txsign1(self, *args, **kwargs):
@@ -945,8 +955,12 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 			args=['-H', f'{rf},{hincog_offset}', '-l', str(hincog_seedlen)])
 
 	def txsign_keyaddr(self, keyaddr_file, txfile):
-		t = self.spawn('mmgen-txsign',
-			['-d', self.tmpdir, '-p1', '-M', keyaddr_file, txfile], no_passthru_opts=['coin'])
+		t = self.spawn('mmgen-txsign', [
+				'-d', self.tmpdir,
+				'-p1',
+				'-M', keyaddr_file,
+				txfile],
+			no_passthru_opts = ['coin'])
 		t.license()
 		t.view_tx('n')
 		t.do_decrypt_ka_data(pw=self.kapasswd)
@@ -954,7 +968,10 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 		return t
 
 	def txcreate_ni(self, addrfile):
-		return self.txcreate_common(sources=['1'], cmdline_inputs=True, add_opts=['--yes'])
+		return self.txcreate_common(
+			sources = ['1'],
+			cmdline_inputs = True,
+			add_opts = ['--yes'])
 
 	def walletgen2(self, del_dw_run='dummy'):
 		return self.walletgen1(seed_len=128)
@@ -969,8 +986,10 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 		return self.txcreate_common(sources=['2'], single_output=True)
 
 	def txsign2(self, wf1, txf1, wf2, txf2):
-		t = self.spawn('mmgen-txsign',
-			['-d', self.tmpdir, txf1, wf1, txf2, wf2], no_passthru_opts=['coin'])
+		t = self.spawn('mmgen-txsign', [
+				'-d', self.tmpdir,
+				txf1, wf1, txf2, wf2],
+			no_passthru_opts = ['coin'])
 		t.license()
 		for cnum, wf in (('1', wf1), ('2', wf2)):
 			wcls = get_wallet_cls(ext=get_extension(wf))

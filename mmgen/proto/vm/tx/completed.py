@@ -30,8 +30,5 @@ class Completed:
 		from ....util import is_hex_str
 		return is_hex_str(self.serialized)
 
-	def check_pubkey_scripts(self):
-		pass
-
 	def get_serialized_locktime(self):
 		return None # TODO

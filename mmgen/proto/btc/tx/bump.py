@@ -44,7 +44,7 @@ class Bump(Completed, NewSwap, TxBase.Bump):
 			return False
 		output_amt = self.outputs[self.bump_output_idx].amt
 		if ret >= output_amt:
-			msg('{} {c}: {} fee too large. Maximum fee: <{} {c}'.format(
+			msg('{} {c}: {} fee too high. Maximum fee: <{} {c}'.format(
 				ret.hl(),
 				desc,
 				output_amt.hl(),

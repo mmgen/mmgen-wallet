@@ -175,7 +175,7 @@ begin with ‘--xmrwallets=1’.  More wallets may be added in later signing
 sessions if necessary.  See EXAMPLES below.
 
 
-                               SECURITY NOTE
+                               PHYSICAL SECURITY
 
 By placing the session wallet and password on separate devices, this program
 creates a two-factor authentication setup whereby an attacker must gain
@@ -199,6 +199,9 @@ device.
 
 Always remember to power off the signing machine when your signing session
 is over.
+
+
+                               NETWORK SECURITY
 
 After each signing operation, this program displays a summary showing each
 transaction’s non-wallet destination address(es) and amount(s).  As an extra

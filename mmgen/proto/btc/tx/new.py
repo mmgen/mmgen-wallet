@@ -94,9 +94,9 @@ class New(Base, TxNew):
 			case False:
 				msg(f'{fee!r}: invalid TX fee (not a {self.coin} amount or {self.rel_fee_desc} specification)')
 			case x if x > self.proto.max_tx_fee:
-				msg(f'{x} {self.coin}: {desc} fee too large (maximum fee: {self.proto.max_tx_fee} {self.coin})')
+				msg(f'{x} {self.coin}: {desc} fee too high (maximum fee: {self.proto.max_tx_fee} {self.coin})')
 			case x if x < self.relay_fee:
-				msg(f'{x} {self.coin}: {desc} fee too small (less than relay fee of {self.relay_fee} {self.coin})')
+				msg(f'{x} {self.coin}: {desc} fee too low (less than relay fee of {self.relay_fee} {self.coin})')
 			case x:
 				return x
 		return False

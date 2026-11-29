@@ -49,7 +49,7 @@ class Unsigned(Completed, TxBase.Unsigned):
 
 		try:
 			args = (
-				('signrawtransaction',       self.serialized, sig_data, wifs, self.proto.sighash_type),
+				('signrawtransaction', self.serialized, sig_data, wifs, self.proto.sighash_type),
 				('signrawtransactionwithkey', self.serialized, wifs, sig_data, self.proto.sighash_type)
 			)['sign_with_key' in self.rpc.caps]
 			ret = await self.rpc.call(*args)

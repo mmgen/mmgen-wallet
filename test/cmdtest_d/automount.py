@@ -303,6 +303,7 @@ class CmdTestAutosignAutomount(CmdTestAutosignThreaded, CmdTestRegtest):
 	def _alice_txbump(
 			self,
 			fee_opt        = None,
+			extra_opts     = [],
 			output_args    = [],
 			bad_tx_expect  = None,
 			low_fee_fix    = None,
@@ -314,6 +315,7 @@ class CmdTestAutosignAutomount(CmdTestAutosignThreaded, CmdTestRegtest):
 		t = self.spawn(
 				'mmgen-txbump',
 				['--alice', '--autosign']
+				+ extra_opts
 				+ ([fee_opt] if fee_opt else [])
 				+ ([] if idx is None else [str(idx)])
 				+ output_args,

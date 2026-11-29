@@ -535,7 +535,7 @@ class New(Base):
 					await self.set_gas()
 					fee_hint = None
 				desc = 'User-selected' if self.cfg.fee else 'Recommended' if fee_hint else None
-				if (funds_left := await self.get_funds_remaining(
+				if (funds_left := await self.get_funds_remaining( # sets self.usr_fee
 						self.cfg.fee or fee_hint,
 						outputs_sum,
 						desc)) is not None:

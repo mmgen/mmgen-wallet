@@ -109,10 +109,9 @@ class New(VmNew, Base, TxBase.New):
 		return ret
 
 	def convert_and_check_fee(self, fee, desc):
-		abs_fee = self.feespec2abs(fee, None)
-		if abs_fee is False:
+		if (abs_fee := self.feespec2abs(fee, None)) is False:
 			return False
-		elif not self.disable_fee_check and (abs_fee > self.proto.max_tx_fee):
+		if not self.disable_fee_check and (abs_fee > self.proto.max_tx_fee):
 			msg('{} {c}: {} fee too large (maximum fee: {} {c})'.format(
 				abs_fee.hl(),
 				desc,
