@@ -180,6 +180,8 @@ class OpSweep(OpMixinSpec, OpWallet):
 		return tuple(gen())
 
 	async def main(self):
+		from ...tx.util import check_fee
+
 		gmsg(
 			f'\n{self.stem.capitalize()}ing account #{self.account}'
 			f' of wallet {self.source.idx}{self.add_desc}')
@@ -195,6 +197,8 @@ class OpSweep(OpMixinSpec, OpWallet):
 		h.print_acct_addrs(wallet_data, self.account)
 
 		h, new_tx = self.create_tx(h, wallet_data)
+
+		check_fee(self.proto, new_tx.data.fee)
 
 		if not self.compat_call:
 			msg('\n' + new_tx.get_info(indent='    '))

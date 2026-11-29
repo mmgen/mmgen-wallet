@@ -38,6 +38,7 @@ class mainnet(CoinProtocol.RPC, CoinProtocol.DummyWIF, CoinProtocol.Base):
 	privkey_len    = 32
 	mmcaps         = ('rpc', 'tw')
 	coin_amt       = 'XMRAmt'
+	max_tx_fee     = 0.1
 	sign_mode      = 'standalone'
 	has_usr_fee    = False
 	address_reuse_ok = False
