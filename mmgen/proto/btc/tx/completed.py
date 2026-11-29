@@ -12,8 +12,7 @@ proto.btc.tx.completed: Bitcoin completed transaction class
 
 from ....tx import completed as TxBase
 from ....obj import HexStr
-from ....util import msg, die
-from .base import Base, decodeScriptPubKey
+from .base import Base
 
 class Completed(Base, TxBase.Completed):
 	fn_fee_unit = 'satoshi'
@@ -44,20 +43,6 @@ class Completed(Base, TxBase.Completed):
 				# sig_size 72 (DER format), pubkey_size 'compressed':33, 'uncompressed':65
 				assert (200 < len(ti['scriptSig']) < 300), 'malformed scriptSig' # VERY rough check
 		return True
-
-	def check_pubkey_scripts(self):
-		for n, i in enumerate(self.inputs, 1):
-			ds = decodeScriptPubKey(self.proto, i.scriptPubKey)
-			if ds.addr != i.addr:
-				if ds.addr_fmt != i.addr.addr_fmt:
-					m = 'Address format of scriptPubKey ({}) does not match that of address ({}) in input #{}'
-					msg(m.format(ds.addr_fmt, i.addr.addr_fmt, n))
-				m = 'ERROR: Address and scriptPubKey of transaction input #{} do not match!'
-				die(3, (m+'\n  {:23}{}'*3).format(
-					n,
-					'address:',               i.addr,
-					'scriptPubKey:',          i.scriptPubKey,
-					'scriptPubKey->address:', ds.addr))
 
 	def is_replaceable(self):
 		return self.inputs[0].sequence == self.proto.max_int - 2
