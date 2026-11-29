@@ -23,7 +23,6 @@ class Base(TxBase):
 	                # for simple sends with no data, startGas = 21000
 	contract_desc = 'contract'
 	usr_contract_data = b''
-	disable_fee_check = False
 
 	@property
 	def nondata_outputs(self):

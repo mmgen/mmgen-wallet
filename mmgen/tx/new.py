@@ -156,6 +156,11 @@ class New(Base):
 			fee = line_input(self.cfg, self.usr_fee_prompt)
 			desc = 'User-selected'
 
+	def check_fee(self):
+		if not self.disable_fee_check:
+			if self.usr_fee and self.usr_fee > self.proto.max_tx_fee:
+				die('MaxFeeExceeded', f'{self.usr_fee} > max fee ({self.proto.max_tx_fee})')
+
 	# we don't know fee yet, so perform preliminary check with fee == 0
 	async def precheck_sufficient_funds(self, inputs_sum, sel_unspent, outputs_sum):
 		if self.twuo.total < outputs_sum:

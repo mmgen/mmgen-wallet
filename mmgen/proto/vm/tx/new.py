@@ -85,11 +85,6 @@ class New:
 	def check_chg_addr_is_wallet_addr(self):
 		pass
 
-	def check_fee(self):
-		if not self.disable_fee_check:
-			if self.usr_fee and self.usr_fee > self.proto.max_tx_fee:
-				die('MaxFeeExceeded', f'{self.usr_fee} > max fee ({self.proto.max_tx_fee})')
-
 	@property
 	def total_gas(self):
 		return self.gas

@@ -17,7 +17,6 @@ class Base(TxBase):
 	dfl_fee = 2000000
 	dfl_gas = 800000
 	usr_contract_data = None
-	disable_fee_check = False
 
 	@property
 	def nondata_outputs(self):
