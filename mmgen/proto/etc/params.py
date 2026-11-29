@@ -14,7 +14,7 @@ from ..eth.params import mainnet
 
 class mainnet(mainnet):
 	chain_names = ['classic', 'ethereum_classic']
-	max_tx_fee  = 0.005
+	max_tx_fee  = 1.0
 	coin_amt    = 'ETCAmt'
 
 class testnet(mainnet):

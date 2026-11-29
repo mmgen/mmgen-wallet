@@ -18,7 +18,7 @@ class mainnet(mainnet):
 	wif_ver_num     = {'std': 'b0'}
 	mmtypes         = ('L', 'C', 'S', 'B')
 	coin_amt        = 'LTCAmt'
-	max_tx_fee      = 0.3
+	max_tx_fee      = 1.0
 	max_op_return_data_len = 80
 	base_coin       = 'LTC'
 	forks           = []

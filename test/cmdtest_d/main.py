@@ -148,6 +148,9 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 		('addrgen1',
 			(1, 'address generation', [[['mmdat'], 1]])
 		),
+		('txcreate1_bad',
+			(1, 'transaction creation, ‘max_tx_fee’ exceeded', [[['addrs'], 1]])
+		),
 		('txcreate1',
 			(1, 'transaction creation', [[['addrs'], 1]])
 		),
@@ -336,6 +339,7 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 	segwit_do = (
 		'walletgen1',
 		'addrgen1',
+		'txcreate1_bad',
 		'txcreate1',
 		'txbump1',
 		'txsign1',
@@ -424,6 +428,7 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 			txfile,
 			save = save,
 			has_label = has_label,
+			extra_opts = [self.max_tx_fee_opt(0.005)],
 			dfl_wallet = True)
 
 	def passchg_dfl_wallet(self, pf):
@@ -782,6 +787,19 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 
 		return t
 
+	def txcreate1_bad(self, addrfile):
+		if self.coin != 'btc':
+			return 'skip'
+		t = self.txcreate_common(
+			sources = ['1'],
+			add_output_args = ['hexdata:' + 'ee' * self.proto.max_op_return_data_len],
+			exit_val = 1)
+		t.expect('abel:\b', 'q')
+		t.expect('spend: ', '1\n')
+		t.expect('too high')
+		t.expect('fee: ', f'{self.proto.max_tx_fee}\n')
+		return t
+
 	def txcreate1(self, addrfile):
 		return self.txcreate_common(
 			sources = ['1'],
@@ -789,7 +807,7 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 			add_output_args = ['hexdata:' + 'ee' * self.proto.max_op_return_data_len])
 
 	def txsign1(self, *args, **kwargs):
-		t = self.txsign(*args, **kwargs)
+		t = self.txsign(*args, extra_opts=[self.max_tx_fee_opt(0.006)], **kwargs)
 		return 'ok' if self.has_segfault_on_exit_bug else t
 
 	def txbump1(self, txfile, prepend_args=[], seed_args=[]):
@@ -798,7 +816,7 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 			return 'skip'
 		args = prepend_args + [
 			'--quiet',
-			'--btc-max-tx-fee=0.006',
+			self.max_tx_fee_opt(0.006),
 			'--outdir='+self.tmpdir,
 			txfile
 			] + seed_args
@@ -959,6 +977,7 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 				'-d', self.tmpdir,
 				'-p1',
 				'-M', keyaddr_file,
+				self.max_tx_fee_opt(0.006),
 				txfile],
 			no_passthru_opts = ['coin'])
 		t.license()
@@ -971,7 +990,7 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 		return self.txcreate_common(
 			sources = ['1'],
 			cmdline_inputs = True,
-			add_opts = ['--yes'])
+			add_opts = ['--yes', self.max_tx_fee_opt(0.002)])
 
 	def walletgen2(self, del_dw_run='dummy'):
 		return self.walletgen1(seed_len=128)
@@ -988,6 +1007,7 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 	def txsign2(self, wf1, txf1, wf2, txf2):
 		t = self.spawn('mmgen-txsign', [
 				'-d', self.tmpdir,
+				self.max_tx_fee_opt(0.006),
 				txf1, wf1, txf2, wf2],
 			no_passthru_opts = ['coin'])
 		t.license()
@@ -1044,6 +1064,7 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 	def txcreate4(self, f1, f2, f3, f4, f5, f6):
 		return self.txcreate_common(
 			sources         = ['1', '2', '3', '4', '14'],
+			add_opts        = [self.max_tx_fee_opt(0.002)],
 			non_mmgen_input = '4',
 			do_label        = True,
 			view            = 'y',
@@ -1056,6 +1077,7 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 			'-i', 'brain',
 			'-b' + self.bw_params,
 			'-p1',
+			self.max_tx_fee_opt(0.002),
 			'--keys-from-file=' + non_mm_file,
 			'--mmgen-keys-from-file=' + f6]
 		t = self.spawn('mmgen-txsign', add_opts + [f1, f2, f3, f4, f5], no_passthru_opts=['coin'])
@@ -1076,6 +1098,7 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 			'-i', 'brain',
 			'-b'+self.bw_params,
 			'-p1',
+			self.max_tx_fee_opt(0.002),
 			'--keys-from-file=' + non_mm_file,
 			'--mmgen-keys-from-file=' + f12]
 		self.get_file_with_ext('sigtx', delete_all=True) # delete tx signed by txsign4

@@ -370,6 +370,7 @@ class CmdTestAutosignAutomount(CmdTestAutosignThreaded, CmdTestRegtest):
 		sid = self._user_sid('alice')
 		return self._alice_txbump(
 			fee_opt = '--fee=400s',
+			extra_opts = [self.max_tx_fee_opt(0.002)],
 			output_args = ['data:message for posterity', f'{self.burn_addr},7.654321', f'{sid}:C:1'])
 
 	def alice_txbump6(self):

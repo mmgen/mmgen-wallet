@@ -25,7 +25,7 @@ class mainnet(CoinProtocol.Secp256k1):
 	preferred_mmtypes  = ('X',)
 	dfl_mmtype      = 'X'
 	coin_amt        = 'UniAmt'
-	max_tx_fee      = 0.2
+	max_tx_fee      = 5.0
 	caps            = ('refreq')
 	mmcaps          = ('tw', 'rpc', 'rpc_init')
 	base_proto      = 'THORChain'
