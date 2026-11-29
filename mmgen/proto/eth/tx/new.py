@@ -112,11 +112,8 @@ class New(VmNew, Base, TxBase.New):
 		if (abs_fee := self.feespec2abs(fee, None)) is False:
 			return False
 		if not self.disable_fee_check and (abs_fee > self.proto.max_tx_fee):
-			msg('{} {c}: {} fee too large (maximum fee: {} {c})'.format(
-				abs_fee.hl(),
-				desc,
-				self.proto.max_tx_fee.hl(),
-				c = self.proto.coin))
+			from ....tx.util import fee_too_high_msg
+			msg(fee_too_high_msg(self.proto, abs_fee, desc=desc))
 			return False
 		else:
 			return abs_fee

@@ -12,7 +12,7 @@ proto.btc.tx.new: Bitcoin new transaction class
 
 from ....tx.new import New as TxNew
 from ....obj import MMGenTxID
-from ....util import msg, fmt, make_chksum_6, die, suf
+from ....util import msg, fmt, make_chksum_6, suf
 from ....color import pink
 from .base import Base
 
@@ -113,10 +113,8 @@ class New(Base, TxNew):
 			self.update_output_amt(self.chg_idx, funds_left)
 
 	def check_fee(self):
-		fee = self.sum_inputs() - self.sum_outputs()
-		if fee > self.proto.max_tx_fee:
-			c = self.proto.coin
-			die('MaxFeeExceeded', f'Transaction fee of {fee} {c} too high! (> {self.proto.max_tx_fee} {c})')
+		from ....tx.util import check_fee
+		check_fee(self.proto, self.sum_inputs() - self.sum_outputs())
 
 	def final_inputs_ok_msg(self, funds_left):
 		return 'Transaction produces {} {} in change'.format(funds_left.hl(), self.coin)

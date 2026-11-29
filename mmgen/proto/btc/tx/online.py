@@ -19,19 +19,14 @@ class OnlineSigned(Signed, TxBase.OnlineSigned):
 
 	async def send_checks(self):
 
+		from ....tx.util import check_fee
 		self.check_correct_chain()
+		check_fee(self.proto, self.fee)
 
 		if not self.cfg.test_suite_bogus_send:
 			if self.has_segwit_outputs() and not self.rpc.info('segwit_is_active'):
 				die(2, 'Transaction has Segwit outputs, but this blockchain does not support Segwit'
 						+ ' at the current height')
-
-		if self.fee > self.proto.max_tx_fee:
-			die(2, 'Transaction fee ({}) greater than {} max_tx_fee ({} {})!'.format(
-				self.fee,
-				self.proto.name,
-				self.proto.max_tx_fee,
-				self.proto.coin))
 
 		await self.status.display()
 

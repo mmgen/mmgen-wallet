@@ -27,13 +27,9 @@ class OnlineSigned(Signed, TxBase.OnlineSigned):
 			ymsg('Warning: two transactions (approval and router) will be broadcast to the network')
 
 	async def send_checks(self):
+		from ....tx.util import check_fee
 		self.check_correct_chain()
-		if not self.disable_fee_check and (self.fee > self.proto.max_tx_fee):
-			die(2, 'Transaction fee ({}) greater than {} max_tx_fee ({} {})!'.format(
-				self.fee,
-				self.proto.name,
-				self.proto.max_tx_fee,
-				self.proto.coin))
+		check_fee(self.proto, self.fee)
 		await self.status.display()
 
 	async def rpc_send(self, txhex):
