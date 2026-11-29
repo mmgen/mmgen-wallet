@@ -141,15 +141,17 @@ async def main():
 		if not cfg.yes:
 			tx1.info.view_with_prompt(f'View data for transaction{tx_num_disp}?')
 
-		if tx2 := await tx1.sign(
+		try:
+			tx2 = await tx1.sign(
 				TxKeys(cfg, tx1, seedfiles=seedfiles).keys,
-				tx_num_str = tx_num_disp):
+				tx_num_str = tx_num_disp)
+		except Exception as e:
+			ymsg(f'Transaction could not be signed:\n{e}')
+			bad_tx_count += 1
+		else:
 			if not cfg.yes:
 				tx2.add_comment() # edits an existing comment
 			tx2.file.write(ask_write=not cfg.yes, ask_write_default_yes=True, add_desc=tx_num_disp)
-		else:
-			ymsg('Transaction could not be signed')
-			bad_tx_count += 1
 
 	if bad_tx_count:
 		die(2, f'{bad_tx_count} transaction{suf(bad_tx_count)} could not be signed')

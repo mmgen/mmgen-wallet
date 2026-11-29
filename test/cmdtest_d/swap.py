@@ -747,7 +747,7 @@ class CmdTestSwap(
 		return self.swaptxcreate6()
 
 	def swaptxsign_bad1(self):
-		return self._swaptxsign_bad('non-wallet address forbidden')
+		return self._swaptxsign_bad('non-wallet address forbidden', exit_val=2)
 
 	def swaptxsign_bad2_create(self):
 		return self.swaptxcreate1(idx=4)

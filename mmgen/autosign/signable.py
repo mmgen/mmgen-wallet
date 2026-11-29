@@ -88,11 +88,8 @@ class Signable:
 					keylist = self.parent.keylist,
 					passwdfile = str(self.parent.keyfile),
 					autosign = True).keys)
-			if tx2:
-				tx2.file.write(ask_write=False, outdir=self.dir)
-				return tx2
-			else:
-				return False
+			tx2.file.write(ask_write=False, outdir=self.dir)
+			return tx2
 
 		def print_summary(self, signables):
 

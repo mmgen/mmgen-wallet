@@ -15,7 +15,6 @@ from ....util import msg, msg_r, die
 class Unsigned:
 	desc = 'unsigned transaction'
 
-	# Return signed object or False. Don’t exit or raise exception:
 	async def proto_sign(self, keys, *, tx_num_str):
 
 		o = self.txobj
@@ -23,7 +22,7 @@ class Unsigned:
 		def do_mismatch_err(io, j, k, desc):
 			m = 'A compromised online installation may have altered your serialized data!'
 			fs = '\n{} mismatch!\n{}\n  orig:       {}\n  serialized: {}'
-			die(3, fs.format(desc.upper(), m, getattr(io[0], k), o[j]))
+			die('TxIntegrityCheckError', fs.format(desc.upper(), m, getattr(io[0], k), o[j]))
 
 		if o['from'] != self.inputs[0].addr:
 			do_mismatch_err(self.inputs, 'from', 'addr', 'from-address')
@@ -34,14 +33,10 @@ class Unsigned:
 				do_mismatch_err(self.outputs, 'amt', 'amt', 'amount')
 
 		msg_r(f'Signing transaction{tx_num_str}...')
+		await self.do_sign(o, keys[0].sec.wif)
+		msg('OK')
 
-		try:
-			await self.do_sign(o, keys[0].sec.wif)
-			msg('OK')
-			from ....tx import SignedTX
-			tx = SignedTX(cfg=self.cfg, data=self.__dict__, automount=self.automount)
-			tx.check_serialized_integrity()
-			return tx
-		except Exception as e:
-			msg(f'{e}: transaction signing failed!')
-			return False
+		from ....tx import SignedTX
+		tx = SignedTX(cfg=self.cfg, data=self.__dict__, automount=self.automount)
+		tx.check_serialized_integrity()
+		return tx

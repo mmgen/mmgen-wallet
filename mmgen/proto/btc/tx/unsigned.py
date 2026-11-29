@@ -18,7 +18,6 @@ from .completed import Completed
 class Unsigned(Completed, TxBase.Unsigned):
 	desc = 'unsigned transaction'
 
-	# Return signed object or False. Don’t exit or raise exception:
 	async def proto_sign(self, keys, *, tx_num_str):
 
 		if (self.has_segwit_inputs() or self.has_segwit_outputs()) and not self.proto.cap('segwit'):
@@ -55,22 +54,18 @@ class Unsigned(Completed, TxBase.Unsigned):
 			ret = await self.rpc.call(*args)
 		except Exception as e:
 			ymsg(self.rpc.daemon.sigfail_errmsg(e))
-			return False
+			raise
 
-		try:
-			self.update_serialized(ret['hex'])
-			from ....tx import SignedTX
-			new = SignedTX(cfg=self.cfg, data=self.__dict__, automount=self.automount)
-			tx_decoded = await self.rpc.call('decoderawtransaction', ret['hex'])
-			new.compare_size_and_estimated_size(tx_decoded)
-			new.coin_txid = CoinTxID(self.deserialized.txid)
-			if new.coin_txid != tx_decoded['txid']:
-				die('BadMMGenTxID', 'txid mismatch (after signing)')
-			msg('OK')
-			return new
-		except Exception as e:
-			ymsg(f'\n{e.args[0]}')
-			return False
+		self.update_serialized(ret['hex'])
+		from ....tx import SignedTX
+		new = SignedTX(cfg=self.cfg, data=self.__dict__, automount=self.automount)
+		tx_decoded = await self.rpc.call('decoderawtransaction', ret['hex'])
+		new.compare_size_and_estimated_size(tx_decoded)
+		new.coin_txid = CoinTxID(self.deserialized.txid)
+		if new.coin_txid != tx_decoded['txid']:
+			die('BadMMGenTxID', 'txid mismatch (after signing)')
+		msg('OK')
+		return new
 
 class AutomountUnsigned(TxBase.AutomountUnsigned, Unsigned):
 	pass

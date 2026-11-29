@@ -21,7 +21,7 @@ mmgen-txdo: Create, sign and send an online MMGen transaction
 import sys
 
 from .cfg import gc, Config
-from .util import die, fmt_list, async_run
+from .util import fmt_list, async_run
 from .subseed import SubSeedIdxRange
 
 target = gc.prog_name.split('-')[1].removesuffix('do')
@@ -180,12 +180,8 @@ async def main():
 		caller   = 'txdo')
 
 	tx3 = await tx2.sign(TxKeys(cfg, tx2, seedfiles=seedfiles).keys)
-
-	if tx3:
-		tx3.file.write(ask_write=False)
-		tx4 = await SentTX(cfg=cfg, data=tx3.__dict__)
-		return await tx4.send(cfg, 'rpc_send', None, asi=None)
-	else:
-		die(2, 'Transaction could not be signed')
+	tx3.file.write(ask_write=False)
+	tx4 = await SentTX(cfg=cfg, data=tx3.__dict__)
+	return await tx4.send(cfg, 'rpc_send', None, asi=None)
 
 sys.exit(async_run(cfg, main))
