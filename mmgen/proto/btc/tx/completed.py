@@ -41,7 +41,8 @@ class Completed(Base, TxBase.Completed):
 				assert mmti.mmtype not in ('S', 'B'), fs.format('signature in', mmti.mmtype)
 				assert not 'witness' in ti, 'non-witness input has witness'
 				# sig_size 72 (DER format), pubkey_size 'compressed':33, 'uncompressed':65
-				assert (200 < len(ti['scriptSig']) < 300), 'malformed scriptSig' # VERY rough check
+				# minimum reduced from 200 to 199 to accomodate BCH Schorr sigs
+				assert (199 < len(ti['scriptSig']) < 300), f'{len(ti["scriptSig"])} invalid length for scriptSig' # VERY rough check
 		return True
 
 	def is_replaceable(self):

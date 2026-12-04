@@ -1164,6 +1164,8 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 		return t
 
 	def txsign5(self, wf, txf):
+		if self.coin == 'bch': # BCH + Schnorr has smaller tx size
+			return 'skip'
 		t = self._txsign_start(wf, txf, exit_val=2)
 		t.expect('Estimated transaction vsize')
 		t.expect('1 transaction could not be signed')
