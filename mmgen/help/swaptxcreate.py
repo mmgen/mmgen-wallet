@@ -90,6 +90,48 @@ the asset pair of a swap, as well as the total receive value in terms of send
 value.
 
 
+                               MEMOLESS SWAPS
+
+Memoless swaps permit coins with long addresses and/or restricted memo space,
+such as Monero, for example, to be swapped on supported networks (THORChain
+as of this writing).  They introduce added complexity, along with privacy and
+security tradeoffs, so should only be used for assets that cannot be swapped
+the ordinary way.
+
+A reference request transaction (a.k.a. registration transaction) containing
+the memo is sent to the swap network, which assigns it a number.  This number
+is then encoded in the send amount of the swap transaction in lieu of a memo.
+Thus a swap involves two transactions, with the second one being created only
+after the first one confirms.
+
+See https://dev.thorchain.org/swap-guide/memoless-swaps.html for technical
+details.  For examples, see MEMOLESS SWAP EXAMPLES below.
+
+Before sending the swap transaction, the software queries the network to check
+that the provided reference number is valid and points to an address in the
+user’s tracking wallet.  Thus funds cannot be sent to the wrong destination
+as a result of user error.  Note, however, that this check is by necessity
+performed online and could be falsified or skipped by an attacker with access
+to the online installation.  The offline signer has no way of verifying that
+the encoded amount in the swap transaction points to a wallet address, a major
+drawback of memoless swaps from the security standpoint.
+
+Also be aware of the privacy implications.  Swaps can easily be correlated if
+their registration transactions spend from the same RUNE address, or from RUNE
+addresses that can be linked via chain analysis.
+
+References remain valid for approximately six hours.  Before sending, the
+software checks that the reference is valid, but not whether it is close to
+expiration.  If the reference later expires before the swap transaction is
+confirmed, there’s a danger of funds loss.  Therefore, it’s recommended to
+create and broadcast the swap transaction without delay.  If necessary, the
+transaction can be bumped to ensure timely confirmation.
+
+In order to create and send the reference request transaction, the user must
+have some swap network tokens (i.e. RUNE) in their wallet.  The current cost
+per transaction on THORChain is 0.2 RUNE.
+
+
                                 TRADE LIMIT
 
 A target value for the swap may be set, known as the “trade limit”.  If

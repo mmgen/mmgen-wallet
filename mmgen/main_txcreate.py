@@ -79,7 +79,7 @@ opts_data = {
 			-- -m, --minconf=     n  Minimum number of confirmations required to spend
 			+                        outputs (default: 1)
 			-s -M, --memoless        Perform a memoless swap, creating a reference request
-			+                        TX (activates first pass).
+			+                        TX (activates first pass).  See MEMOLESS SWAPS below.
 			-s -n, --refnum=N        The memoless reference number obtained after sending
 			+                        the reference request TX (activates second pass).
 			-s -N, --no-refreq-tx    With --memoless, do not create a reference request TX.
