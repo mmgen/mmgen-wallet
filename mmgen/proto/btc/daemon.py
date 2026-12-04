@@ -70,8 +70,8 @@ class bitcoin_core_daemon(CoinDaemon):
 	def state(self):
 		cp = self.cli('getblockcount', silent=True)
 		err = cp.stderr.decode()
-		if ("error: couldn't connect" in err
-			or "error: Could not connect" in err
+		if ("couldn't connect" in err
+			or "Could not connect" in err
 			or "does not exist" in err):
 			# regtest has no cookie file, so test will always fail
 			ret = 'busy' if (self.lockfile and os.path.exists(self.lockfile)) else 'stopped'

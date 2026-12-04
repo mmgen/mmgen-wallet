@@ -72,7 +72,7 @@ This release has been tested on the following platforms:
 
     Notes:
 
-	* (see notes to previous release)
+    *, **, ***, +, ++, +++ (see notes to previous release)
 
 and with the following coin daemon versions:
 

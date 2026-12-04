@@ -186,7 +186,7 @@ class Daemon(Lockable):
 
 	def start(self, *, quiet=False, silent=False):
 		if self.state == 'ready':
-			if not (quiet or silent):
+			if self.debug or not (quiet or silent):
 				msg(self.state_msg(extra_text='already'))
 			return True
 

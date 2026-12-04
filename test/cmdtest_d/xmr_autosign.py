@@ -847,7 +847,7 @@ class CmdTestXMRCompat(CmdTestXMRAutosign):
 		elif expect_arr:
 			text = strip_ansi_escapes(t.read())
 			for s in expect_arr:
-				assert s in text
+				assert s in text, f'string ‘{s}’ not found in text ‘{text}’'
 		t.read()
 		self.remove_device_online()
 		return t

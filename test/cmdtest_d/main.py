@@ -1150,23 +1150,23 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 			non_mmgen_input_compressed = False,
 			tweaks                     = ['confirm_non_mmgen'])
 
-	def txsign5(self, wf, txf, bad_vsize=True, add_opts=[]):
+	def _txsign_start(self, wf, txf, *, exit_val=None, add_opts=[]):
 		non_mm_file = joinpath(self.tmpdir, non_mmgen_fn)
 		t = self.spawn(
 			'mmgen-txsign',
 			add_opts + ['-d', self.tmpdir, '-k', non_mm_file, txf, wf],
 			no_passthru_opts = ['coin'],
-			exit_val = 2 if bad_vsize else None)
+			exit_val = exit_val)
 		t.license()
 		t.view_tx('n')
 		wcls = get_wallet_cls(ext=get_extension(wf))
 		t.passphrase(wcls.desc, self.cfgs['20']['wpasswd'])
-		if bad_vsize:
-			t.expect('Estimated transaction vsize')
-			t.expect('1 transaction could not be signed')
-		else:
-			t.do_comment(False)
-			t.expect('Save signed transaction? (Y/n): ', 'y')
+		return t
+
+	def txsign5(self, wf, txf):
+		t = self._txsign_start(wf, txf, exit_val=2)
+		t.expect('Estimated transaction vsize')
+		t.expect('1 transaction could not be signed')
 		return t
 
 	def walletgen6(self, del_dw_run='dummy'):
@@ -1184,5 +1184,7 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 			tweaks                     = ['confirm_non_mmgen'])
 
 	def txsign6(self, wf, txf):
-		t = self.txsign5(wf, txf, bad_vsize=False, add_opts=['--vsize-adj=1.08'])
+		t = self._txsign_start(wf, txf, add_opts=['--vsize-adj=1.08'])
+		t.do_comment(False)
+		t.expect('Save signed transaction? (Y/n): ', 'y')
 		return 'ok' if self.has_segfault_on_exit_bug else t
