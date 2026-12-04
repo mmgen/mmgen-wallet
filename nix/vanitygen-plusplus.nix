@@ -9,9 +9,15 @@ pkgs.stdenv.mkDerivation {
         rev = "e7858035d092f9b9d6468e2b812475faaf7c69c6";
         shallow = true;
     };
-    buildInputs = [ pkgs.openssl pkgs.pcre ];
+    buildInputs = [ pkgs.openssl pkgs.pcre2 ];
+    patchPhase = ''
+        sed -e 's/^LIBS=-lpcre/LIBS=-lpcre2-posix/' -i Makefile
+    '';
+    buildFlags = [
+        "keyconv"
+    ];
     installPhase = ''
         mkdir -p $out/bin
-        install -sv --mode=755 vanitygen keyconv $out/bin
+        install -sv --mode=755 keyconv $out/bin
     '';
 }

@@ -7,6 +7,7 @@
     darwin,
     boost,
     libevent,
+    libsodium,
     zeromq,
     zlib,
     sqlite,
@@ -14,11 +15,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
     pname = "bitcoind";
-    version = "30.2";
+    version = "31.3";
 
     src = fetchGit {
         url = "https://github.com/bitcoin/bitcoin.git";
-        # url = /path/to/repo/bitcoin-30.2;
+        # url = /path/to/repo/bitcoin-31.3;
         ref = "refs/tags/v${finalAttrs.version}";
         shallow = true;
     };
@@ -35,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     buildInputs = [
         boost
         libevent
+        libsodium
         zeromq
         zlib
         sqlite

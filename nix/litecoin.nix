@@ -2,7 +2,7 @@
 
 pkgs.stdenv.mkDerivation rec {
     pname = "litecoin";
-    version = "v0.21.5.5";
+    version = "v0.21.5.8";
     src = fetchGit {
         url = "https://github.com/litecoin-project/litecoin.git";
         # url = /path/to/repo/litecoin-0.21.5.5.git;

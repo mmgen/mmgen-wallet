@@ -3,7 +3,6 @@
 {
     system-packages = with pkgs; {
         bitcoind     = (callPackage ./bitcoin.nix {});            # Bitcoin Core daemon
-        vanitygen    = (callPackage ./vanitygen-plusplus.nix {}); # test suite
         curl         = curl;
         git          = git;
         gcc          = gcc;
@@ -11,7 +10,7 @@
         autoconf     = autoconf;
         gmp          = gmp;
         openssl      = openssl;
-        pcre         = pcre;
+        pcre2        = pcre2;
         mpfr         = mpfr;
         secp256k1    = secp256k1;
         less         = less;   # test suite (cmdtest.py regtest)

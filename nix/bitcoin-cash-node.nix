@@ -2,10 +2,10 @@
 
 pkgs.stdenv.mkDerivation rec {
     pname = "bitcoin-cash-node";
-    version = "v29.0.0";
+    version = "v29.2.0";
     src = fetchGit {
         url = "https://gitlab.com/bitcoin-cash-node/bitcoin-cash-node";
-        # url = /path/to/repo/bitcoin-cash-node-29.0.0;
+        # url = /path/to/repo/bitcoin-cash-node-29.2.0;
         ref = "refs/tags/${version}";
         shallow = true;
     };
@@ -13,7 +13,7 @@ pkgs.stdenv.mkDerivation rec {
         pkgs.cmake
         pkgs.ninja
         pkgs.help2man
-        pkgs.python313
+        pkgs.python314
     ];
     buildInputs = [
         pkgs.boost

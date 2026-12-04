@@ -5,7 +5,9 @@
 
 pkgs.rustPlatform.buildRustPackage rec {
     pname = "reth";
-    version = "2.3.0";
+    version = "2.11.0";
+    commitHash = "b9abbcc1b982755baa9021e6874e2e58936ca65f";
+    cargoHash = "sha256-jLupFbptiNn9KpGj+fZSRBzwuUeVSMCxj0wpB5XyKng=";
 
     src = fetchGit {
         url = "https://github.com/paradigmxyz/reth";
@@ -13,8 +15,6 @@ pkgs.rustPlatform.buildRustPackage rec {
         ref = "refs/tags/v${version}";
         shallow = true;
     };
-
-    cargoHash = "sha256-D2DuofmPWXJT1dTRH1iOeJQ6DGbWu8FxOWNcPYMv3go=";
 
     doCheck = false;
     doInstallCheck = false;
@@ -25,9 +25,25 @@ pkgs.rustPlatform.buildRustPackage rec {
         pkgs.libclang
         pkgs.rustc
         pkgs.cargo
+        pkgs.pkg-config
+        pkgs.m4
     ];
 
+    buildInputs = [
+        pkgs.aws-lc
+        pkgs.zstd
+    ];
+
+    patchPhase = ''
+        sed -e '/"jemalloc"/s/jemalloc/snmalloc/;/"jit"/d' -i bin/reth/Cargo.toml
+    '';
+
     env.LIBCLANG_PATH = pkgs.libclang.lib  + "/lib/";
+    env.RUST_BACKTRACE = 1;
+
+    env.VERGEN_GIT_DESCRIBE = "v${version}-nix";
+    env.VERGEN_GIT_SHA = commitHash;
+    env.VERGEN_GIT_DIRTY = "false";
 
     meta = with lib; {
         description = "Rust Ethereum daemon";

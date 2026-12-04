@@ -3,7 +3,7 @@
     stdenv,
     cmake,
     pkg-config,
-    boost186,
+    boost,
     libsodium,
     openssl,
     python3,
@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
     ];
 
     buildInputs = [
-        boost186 # uses boost/asio/io_service.hpp
+        boost
         libsodium
         openssl
         randomx

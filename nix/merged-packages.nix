@@ -1,9 +1,9 @@
 { add_pkgs_path }:
 
 let
-    dfl_nixpkgs = import ./nixpkgs-26.05.nix {};
+    dfl_nixpkgs = import ./nixpkgs-26.11.nix {};
     old_nixpkgs = import ./nixpkgs-25.11.nix {};
-    dfl_python = pkgs.python313;
+    dfl_python = pkgs.python314;
     null_pkgs = {
         system-packages = {};
         python-packages = {};

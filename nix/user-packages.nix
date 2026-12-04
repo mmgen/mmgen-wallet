@@ -8,11 +8,11 @@
 rec {
     ### Set nixpkgs globally for the MMGen environment.
     ### If you set it, make sure to uncomment the python variable assignment below.
-    # pkgs = import (bdir + /nixpkgs-26.05.nix) {};
+    # pkgs = import (bdir + /nixpkgs-26.11.nix) {};
 
     ### Set python version globally for the MMGen environment.
     ### Must be set if pkgs is set.
-    # python = pkgs.python313;
+    # python = pkgs.python314;
 
     system-packages = with pkgs; {
         # monero-cli   = callPackage (bdir + /monero.nix) {};             # Monero daemon
@@ -21,6 +21,7 @@ rec {
         # solc         = callPackage (bdir + /solc.nix) { old_pkgs=old_pkgs; }; # Solidity compiler
         # litecoin     = callPackage (bdir + /litecoin.nix) {};           # Litecoin daemon
         # bitcoin-cash = callPackage (bdir + /bitcoin-cash-node.nix) {};  # Bitcoin Cash Node daemon
+        # vanitygen    = callPackage (bdir + /vanitygen-plusplus.nix) {}; # test suite
         # zcash-mini   = callPackage (bdir + /zcash-mini.nix) {};         # ZEC (test suite)
 
         ### For development with --pure (add/remove packages for your setup):
@@ -30,7 +31,8 @@ rec {
         # which        = which;
         # ctags        = universal-ctags;
         # xclip        = xclip;
-        # ruff         = callPackage (bdir + /ruff.nix) {};
+        # ruff         = ruff;
+        ## ruff         = callPackage (bdir + /ruff.nix) {};
         # perl         = perl;
         # netcat       = netcat-openbsd;
         # jq           = jq;
@@ -48,12 +50,12 @@ rec {
     };
 
     python-packages = with python.pkgs; {
-        # pysocks          = pysocks;       # XMR
-        # monero           = monero;        # XMR (test suite)
-        # eth-keys         = eth-keys;      # ETH, ETC (test suite)
-        # pydantic         = pydantic;      # eth-keys
-        # pure-protobuf    = pure-protobuf; # THORChain
-        # bip-utils        = bip-utils;     # bip_hd
-        # pyaes            = pyaes;         # developer testing
+        # monero        = callPackage (bdir + /monero-python.nix) {}; # test suite
+        # pysocks       = pysocks;       # XMR
+        # eth-keys      = eth-keys;      # ETH, ETC (test suite)
+        # pydantic      = pydantic;      # eth-keys
+        # pure-protobuf = pure-protobuf; # THORChain
+        ## bip-utils    = bip-utils;     # scripts/create-bip-hd-chain-params.py
+        # pyaes         = pyaes;         # developer testing
     };
 }
