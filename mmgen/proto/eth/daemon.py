@@ -91,7 +91,7 @@ class geth_daemon(ethereum_daemon):
 	#   mempool deadlock in dev mode: "transaction indexing is in progress"
 	#   https://github.com/ethereum/go-ethereum/issues/29475
 	#   offending commit (via git bisect): 0a2f33946b95989e8ce36e72a88138adceab6a23
-	daemon_data = _dd('Geth', 1017005, '1.17.5')
+	daemon_data = _dd('Geth', 1017010, '1.17.10')
 	version_pat = r'Geth/v(\d+)\.(\d+)\.(\d+)'
 	exec_fn = 'geth'
 	use_pidfile = False
@@ -119,8 +119,8 @@ class geth_daemon(ethereum_daemon):
 			[f'--discovery.port={self.p2p_port}', self.id == 'reth' and self.p2p_port],
 			['--maxpeers=0', self.id == 'geth' and not self.opt.online],
 			[f'--datadir={self.network_datadir}', self.has_non_dfl_datadir],
-			['--holesky', self.network=='testnet' and self.id == 'geth'],
-			['--chain=holesky', self.network=='testnet' and self.id == 'reth'],
+			['--sepolia', self.network=='testnet' and self.id == 'geth'],
+			['--chain=sepolia', self.network=='testnet' and self.id == 'reth'],
 			['--dev', self.network=='regtest'])
 
 class reth_daemon(geth_daemon):

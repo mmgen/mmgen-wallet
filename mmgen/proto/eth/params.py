@@ -53,7 +53,9 @@ class mainnet(CoinProtocol.DummyWIF, CoinProtocol.Secp256k1):
 		17:   'developmentchain', # parity dev chain
 		1337: 'developmentchain', # geth dev chain
 		711:  'ethereum',         # geth mainnet (empty chain)
-		17000: 'holesky'}         # proof-of-stake testnet
+		11155111: 'sepolia',      # recommended default testnet
+		560048: 'hoodi',
+		17000: 'holesky'}         # proof-of-stake testnet # deprecated
 
 	coin_cfg_opts = (
 		'daemon_id',
