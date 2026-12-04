@@ -31,6 +31,36 @@ def do_addr_mismatch_err(d, ds, i):
 class Unsigned(Completed, TxBase.Unsigned):
 	desc = 'unsigned transaction'
 
+	def check_input_txs_attr(self):
+		if not getattr(self, 'input_txs', None):
+			die('TxIntegrityCheckError',
+				'input amount check required, but input transaction data is missing')
+		if not isinstance(self.input_txs, dict):
+			die('TxIntegrityCheckError',
+				f'{type(self.input_txs)}: input transaction data is of incorrect type (should be dict)')
+
+	async def check_input_prevout(self, d):
+		if d.txid in self.input_txs:
+			tx = await self.rpc.call('decoderawtransaction', self.input_txs[d.txid])
+
+			if d.txid != tx['txid']:
+				die('TxIntegrityCheckError',
+					f'{d.txid}: incorrect TxID for output {d.mmid} (should be {tx["txid"]})')
+
+			vout = tx['vout'][d.vout]
+
+			if d.scriptPubKey != vout['scriptPubKey']['hex']:
+				die('TxIntegrityCheckError',
+					f'{d.scriptPubKey}: incorrect scriptPubKey for output {d.txid},{d.vout} '
+					f'(should be {vout["scriptPubKey"]["hex"]})')
+
+			if d.amt != self.proto.coin_amt(vout['value']):
+				die('TxIntegrityCheckError',
+					f'{d.amt} {self.dcoin}: incorrect amount for output {d.txid},{d.vout} '
+					f'(should be {self.proto.coin_amt(vout["value"]).hl(color=None)} {self.dcoin})')
+		else:
+			die('TxIntegrityCheckError', f'data missing for input transaction {d.txid}')
+
 	async def proto_sign(self, keys, *, tx_num_str):
 
 		if (self.has_segwit_inputs() or self.has_segwit_outputs()) and not self.proto.cap('segwit'):
@@ -52,10 +82,15 @@ class Unsigned(Completed, TxBase.Unsigned):
 				'amount': d.amt,
 			} for d in self.inputs]
 
+		if do_prevout_chk := self.need_input_prevout_chk():
+			self.check_input_txs_attr()
+
 		for i, d in enumerate(self.inputs):
 			ds = decodeScriptPubKey(self.proto, d.scriptPubKey)
 			if d.addr != ds.addr:
 				do_addr_mismatch_err(d, ds, i)
+			if do_prevout_chk:
+				await self.check_input_prevout(d)
 			if 'segwit' in self.proto.caps:
 				match ds.type:
 					case 'scripthash':

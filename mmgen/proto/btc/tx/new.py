@@ -136,6 +136,10 @@ class New(Base, TxNew):
 			self.inputs.sort_bip69()
 			self.outputs.sort_bip69()
 
+		if self.need_input_prevout_chk():
+			self.input_txs = {
+				e.txid: (await self.rpc.call('gettransaction', e.txid))['hex'] for e in self.inputs}
+
 		inputs_list = [{
 				'txid':     e.txid,
 				'vout':     e.vout,

@@ -87,6 +87,7 @@ class MMGenTxFile(MMGenObject):
 			'is_swap': None,
 			'is_refreq': None} | (
 			{} if tx.is_compat else {
+			'input_txs': None,
 			'coin_txid': CoinTxID,   # set from compat_data (see below)
 			'sent_timestamp': None}) # property for XMR (mmgen/proto/xmr/tx/completed.py)
 

@@ -390,3 +390,8 @@ class Base(TxBase):
 
 		if str(self.txid) != make_chksum_6(bytes.fromhex(dtx.unsigned_hex)).upper():
 			do_error(f'MMGen TxID ({self.txid}) does not match serialized transaction data!')
+
+	def need_input_prevout_chk(self):
+		return len(self.inputs) > 1 or (
+			'segwit' in self.proto.caps and
+			decodeScriptPubKey(self.proto, self.inputs[0].scriptPubKey).type == 'pubkeyhash')
