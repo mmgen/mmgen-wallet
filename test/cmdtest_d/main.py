@@ -157,6 +157,9 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 		('txbump1',
 			(1, 'transaction fee bumping (no send)', [[['rawtx'], 1]])
 		),
+		('txsign1_bad',
+			(1, 'transaction signing, ‘max_tx_fee’ exceeded', [[['mmdat', 'rawtx'], 1]])
+		),
 		('txsign1',
 			(1, 'transaction signing', [[['mmdat', 'rawtx'], 1]])
 		),
@@ -342,6 +345,7 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 		'txcreate1_bad',
 		'txcreate1',
 		'txbump1',
+		'txsign1_bad',
 		'txsign1',
 		'txsend1',
 		'txdo1',
@@ -805,6 +809,13 @@ class CmdTestMain(CmdTestBase, CmdTestShared):
 			sources = ['1'],
 			add_opts = ['--vsize-adj=1.01', self.max_tx_fee_opt(0.005)],
 			add_output_args = ['hexdata:' + 'ee' * self.proto.max_op_return_data_len])
+
+	def txsign1_bad(self, *args, **kwargs):
+		if self.coin != 'btc':
+			return 'skip'
+		t = self.txsign(*args, exit_val=2, **kwargs)
+		t.expect('fee too high')
+		return 'ok' if self.has_segfault_on_exit_bug else t
 
 	def txsign1(self, *args, **kwargs):
 		t = self.txsign(*args, extra_opts=[self.max_tx_fee_opt(0.006)], **kwargs)

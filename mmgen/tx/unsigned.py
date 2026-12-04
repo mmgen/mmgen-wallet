@@ -19,6 +19,8 @@ class Unsigned(Completed):
 	automount = False
 
 	async def sign(self, keys, *, tx_num_str=''):
+		from .util import check_fee
+		check_fee(self.proto, self.fee)
 		self.check_correct_chain()
 		return await self.proto_sign(keys, tx_num_str=tx_num_str)
 

@@ -50,7 +50,7 @@ class CmdTestAutosignAutomount(CmdTestAutosignThreaded, CmdTestRegtest):
 		('alice_add_xmr_compat_tx',          'adding XMR compat TX to txauto dir'),
 		('alice_txcreate_bad_have_unsigned', 'creating the transaction again (error)'),
 		('alice_run_autosign_setup',         'running ‘autosign setup’ (with default wallet)'),
-		('wait_loop_start',                  'starting autosign wait loop'),
+		('wait_loop_start1',                 'starting autosign wait loop'),
 		('alice_txstatus1',                  'getting transaction status (unsigned)'),
 		('alice_txstatus2',                  'getting transaction status (unsent)'),
 		('alice_txcreate_bad_have_unsent',   'creating the transaction again (error)'),
@@ -107,6 +107,9 @@ class CmdTestAutosignAutomount(CmdTestAutosignThreaded, CmdTestRegtest):
 
 		self.non_mmgen_addrs = create_addrpairs(self.proto, 'C', 2)
 		write_to_cfgfile(['allow_legacy_tx_files true'])
+
+	def wait_loop_start1(self):
+		return self.wait_loop_start(add_opts=[self.max_tx_fee_opt(0.002)])
 
 	def add_legacy_txfiles(self):
 		self.spawn(msg_only=True)

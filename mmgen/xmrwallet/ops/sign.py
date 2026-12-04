@@ -130,6 +130,7 @@ class OpSign(OpWallet):
 			do_err(f'sum of outputs ({osum}) does not match sum of inputs ({res["amount_in"]})')
 
 	async def process_wallet(self, d, h, last):
+		from ...tx.util import check_fee
 		self.head_msg(d.idx, h.fn)
 		tx = self.get_tx_cls('Unsigned')(self.cfg, Path(self.uargs.spec))
 		self.check_integrity(
@@ -137,6 +138,7 @@ class OpSign(OpWallet):
 			self.c.call(
 				'describe_transfer',
 				unsigned_txset = tx.data.unsigned_txset))
+		check_fee(self.proto, tx.data.fee)
 		res = self.c.call(
 			'sign_transfer',
 			unsigned_txset = tx.data.unsigned_txset,
