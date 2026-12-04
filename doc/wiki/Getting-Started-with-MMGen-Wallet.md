@@ -339,7 +339,7 @@ TOTAL: 1 BTC
 
 #### <a id="a_ct">Create a transaction (online computer)</a>
 
-*The following decribes the old, manual way of transacting with MMGen Wallet.
+*The following describes the old, manual way of transacting with MMGen Wallet.
 Instead, you should consider setting up [transaction autosigning][ax] on your
 offline machine, which will greatly simplify the transacting process.  For
 optimal user experience, the offline signing device should be a Raspberry Pi

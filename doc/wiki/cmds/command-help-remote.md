@@ -17,7 +17,7 @@
     No configured commands for coin BTC
     Supported coins: RUNE
 
-  MMGEN-WALLET 17.0.0            November 2026                 MMGEN-REMOTE(1)
+  MMGEN-WALLET 17.1.0            December 2026                 MMGEN-REMOTE(1)
 ```
 
 <br>
@@ -65,5 +65,5 @@
 
   For individual command usage, invoke ‘mmgen-remote --coin=rune help COMMAND’
 
-  MMGEN-WALLET 17.0.0            November 2026                 MMGEN-REMOTE(1)
+  MMGEN-WALLET 17.1.0            December 2026                 MMGEN-REMOTE(1)
 ```

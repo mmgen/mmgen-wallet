@@ -213,5 +213,5 @@
 
   Type ‘mmgen-tool help <command>’ for help on a particular command
 
-  MMGEN-WALLET 17.0.0            November 2026                   MMGEN-TOOL(1)
+  MMGEN-WALLET 17.1.0            December 2026                   MMGEN-TOOL(1)
 ```

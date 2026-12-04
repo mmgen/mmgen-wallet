@@ -192,6 +192,7 @@ pacman -S tar git vim autoconf automake-wrapper autogen libtool cygrunsrv \
 	mingw-w64-ucrt-x86_64-python-aiohttp \
 	mingw-w64-ucrt-x86_64-python-ecdsa \
 	mingw-w64-ucrt-x86_64-python-pyreadline3 \
+	mingw-w64-ucrt-x86_64-python-semantic-version \
 	mingw-w64-ucrt-x86_64-python-lxml
 ```
 

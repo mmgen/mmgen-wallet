@@ -275,7 +275,7 @@ in the [**Getting Started**][ct] guide, with the following differences:
 - After autosign setup, `mmgen-addrimport --coin=xmr` is run on the online
   machine with no arguments.  This creates a watch-only wallet or wallets
   to match the offline signing wallets created during the autosign setup
-  process.  These wallets are permananent and together comprise the user’s
+  process.  These wallets are permanent and together comprise the user’s
   tracking wallet.  Thus if a watch-only wallet already exists, it’s left
   untouched.
 - `mmgen-txcreate` supports both sweep transactions and sends to an external

@@ -204,7 +204,7 @@
   sessions if necessary.  See EXAMPLES below.
 
 
-                                 SECURITY NOTE
+                                 PHYSICAL SECURITY
 
   By placing the session wallet and password on separate devices, this program
   creates a two-factor authentication setup whereby an attacker must gain
@@ -229,11 +229,52 @@
   Always remember to power off the signing machine when your signing session
   is over.
 
-  After each signing operation, this program displays a summary showing each
-  transaction’s non-wallet destination address(es) and amount(s).  As an extra
-  security measure, it’s a good idea to compare these with the address(es) and
-  amount(s) displayed by your online installation. A discrepancy would indicate
-  that your online setup has been compromised.
+
+                                 NETWORK SECURITY
+
+  While signing transactions offline can protect your seed from theft, it’s not
+  a panacea against loss of funds.
+
+  For example, when sending to an external address, the offline installation has
+  no way to verify whether the destination address and amount are what the user
+  intended. Thus an attacker with access to the online machine could steal funds
+  by crafting a transaction with a different destination address and/or amount.
+
+  Self-sends, change addresses and fees are not entirely protected from such
+  substitution attacks either.  While the software ensures that MMGen addresses
+  in the transaction belong to the wallet, an online attacker could substitute
+  different inputs, or output amounts, for those the user intended (for UTXO
+  coins) or specify a higher fee (for non-UTXO coins).  To protect against
+  serious loss under such a scenario, the software checks that the fee is below
+  a maximum allowable amount. The default maximum fees for each coin can be seen
+  in the prefixed ‘max_tx_fee’ settings in the config file template.  These
+  values are not guaranteed to be updated in a timely manner, so if a coin were
+  to sharply increase in value, its default maximum fee could become too high
+  and thus lead to unacceptable loss in the event of the attack described.
+
+  How to safeguard your funds given these dangers?  For external sends, always
+  check the signing summary to make sure the destination address and amount are
+  correct.  For Monero, additionally check the transaction type: if you’re
+  performing a sweep and see ‘transfer’ instead, you’re likely under attack.
+
+  To mitigate against change address/fee attacks, check the default maximum fee
+  for the coin you’re transacting.  If you find that it exceeds an amount you’re
+  willing to lose given the coin’s current fiat valuation, you may set a custom
+  value (make sure to do this in the config files of both online and offline
+  installations).  Ultra-paranoid users could also check the summary after each
+  signing operation to ensure the transaction’s wallet addresses (MMGen IDs) are
+  correct.  These are visible when the --full-summary option is in effect.
+
+  Note that even the above measures may be insufficient in extreme scenarios.
+  A sophisticated attacker could cause multiple applications on the online
+  computer to lie to the user literally about everything, displaying certain
+  addresses and amounts on screen while using entirely different ones “under the
+  hood”.  Such attacks might have seemed like science fiction in the past, but
+  today in the dawning age of superintelligent AI nothing can be ruled out.  No
+  wallet, no matter how well designed and implemented, can protect you in such
+  cases.  Be vigilant, secure your online system as well as your offline one,
+  and double-check destination addresses on multiple devices if possible.
+  Redundancy is your friend.
 
 
                                       EXAMPLES
@@ -269,5 +310,5 @@
   $ mount /mnt/mmgen_autosign
   $ mmgen-addrgen -P /mnt/mmgen_autosign/autosign.key --coin=ltc --type=B /dev/shm/autosign/*.mmdat 1-10
 
-  MMGEN-WALLET 17.0.0            November 2026               MMGEN-AUTOSIGN(1)
+  MMGEN-WALLET 17.1.0            December 2026               MMGEN-AUTOSIGN(1)
 ```

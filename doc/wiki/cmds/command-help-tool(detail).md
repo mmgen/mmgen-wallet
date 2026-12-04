@@ -1281,5 +1281,5 @@ Optional KEYWORD ARGS (type and default value shown in square brackets):
 ```
 
 ```text
-MMGEN-WALLET 17.0.0            November 2026              MMGEN-TOOL(DETAIL)(1)
+MMGEN-WALLET 17.1.0            December 2026              MMGEN-TOOL(DETAIL)(1)
 ```

@@ -102,7 +102,7 @@
     ‘L’  legacy       - Legacy uncompressed address
     ‘C’  compressed   - Compressed P2PKH address
     ‘S’  segwit       - Segwit P2SH-P2WPKH address
-    ‘B’  bech32       - Native Segwit (Bech32) address
+    ‘B’  bech32       - Segwit Bech32 P2WPKH address
     ‘X’  bech32x      - Cross-chain Bech32 address
     ‘K’  bech32pk     - Cross-chain pubkey Bech32 address
     ‘E’  ethereum     - Ethereum address
@@ -126,5 +126,5 @@
     MMGenWallet        .mmdat    wallet,w
     PlainHexSeedFile   .hex      hex,rawhex,plainhex
 
-  MMGEN-WALLET 17.0.0            November 2026                MMGEN-ADDRGEN(1)
+  MMGEN-WALLET 17.1.0            December 2026                MMGEN-ADDRGEN(1)
 ```
