@@ -17,7 +17,8 @@ from ...util import list_gen
 from ...daemon import CoinDaemon, _nw, _dd
 
 class bitcoin_core_daemon(CoinDaemon):
-	daemon_data = _dd('Bitcoin Core', 310100, '31.1.0')
+	# 32.1 broken: `decoderawtransaction` extremely slow
+	daemon_data = _dd('Bitcoin Core', 310300, '31.3.0')
 	exec_fn = 'bitcoind'
 	cli_fn = 'bitcoin-cli'
 	testnet_dir = 'testnet3'
